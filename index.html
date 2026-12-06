@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Accessible Color Palette Generator with harmony modes, swatch locking, WCAG contrast ratios, HEX/RGB/HSL formats, saved palettes, and CSS/JSON/Tailwind export." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ccircle cx='22' cy='24' r='8' fill='%23f43f5e'/%3E%3Ccircle cx='42' cy='24' r='8' fill='%23f59e0b'/%3E%3Ccircle cx='32' cy='42' r='8' fill='%2310b981'/%3E%3C/svg%3E" />
+  <title>Color Palette Studio — Palette Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>Color Palette Studio</h1>
+        <p class="subtitle">Generate harmonious palettes, check WCAG contrast, lock favorites, and export</p>
+      </div>
+      <div class="controls">
+        <select id="harmony-select" aria-label="Color harmony mode">
+          <option value="random">Random</option>
+          <option value="monochromatic">Monochromatic</option>
+          <option value="analogous">Analogous</option>
+          <option value="complementary">Complementary</option>
+          <option value="triadic">Triadic</option>
+        </select>
+
+        <select id="format-select" aria-label="Color format">
+          <option value="hex">HEX</option>
+          <option value="rgb">RGB</option>
+          <option value="hsl">HSL</option>
+        </select>
+
+        <button type="button" id="generate-btn" class="btn btn-primary">↻ Generate (Space)</button>
+        <button type="button" id="save-palette-btn" class="btn btn-ghost">★ Save</button>
+        <button type="button" id="export-btn" class="btn btn-ghost">Export</button>
+      </div>
+    </header>
+
+    <section id="palette-container" class="palette-container" aria-label="Active 5-color palette"></section>
+
+    <section class="saved-section" aria-label="Saved Palettes">
+      <div class="saved-header">
+        <h2>Saved Palettes</h2>
+        <span id="saved-count" class="subtitle">0 saved</span>
+      </div>
+      <div id="saved-list" class="saved-list"></div>
+    </section>
+  </main>
+
+  <dialog id="export-dialog" class="modal" aria-labelledby="export-title">
+    <div class="modal-header">
+      <h2 id="export-title">Export Palette</h2>
+      <button type="button" id="close-export-btn" class="icon-btn" aria-label="Close export dialog">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="export-tabs">
+        <button type="button" class="btn btn-ghost export-tab active" data-export-format="css">CSS Variables</button>
+        <button type="button" class="btn btn-ghost export-tab" data-export-format="json">JSON</button>
+        <button type="button" class="btn btn-ghost export-tab" data-export-format="tailwind">Tailwind Config</button>
+      </div>
+      <pre id="export-output" class="export-output"></pre>
+      <div class="modal-actions">
+        <button type="button" id="copy-export-btn" class="btn btn-primary">Copy Snippet</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
