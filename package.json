@@ -1,0 +1,13 @@
+{
+  "name": "color-palette-generator",
+  "version": "2.0.0",
+  "description": "Color Palette Studio — Accessible palette generator with harmony modes, swatch locking, WCAG contrast ratios, HEX/RGB/HSL formats, and CSS/JSON/Tailwind export.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "lint": "node --check src/colors.js && node --check src/app.js && node --check tests/palette.test.mjs",
+    "test": "node --test tests/palette.test.mjs",
+    "serve": "npx --yes serve ."
+  },
+  "license": "MIT"
+}
